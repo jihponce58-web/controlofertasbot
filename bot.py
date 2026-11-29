@@ -47,7 +47,9 @@ async def moderar(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ):
         await msg.delete()
         return
-
+    if msg.sticker:
+        await msg.delete()
+        return
     if msg.reply_to_message:
         await msg.delete()
 
